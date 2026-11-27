@@ -1,0 +1,16 @@
+    ; liga_debug.inc - arquivo usado so para demonstrar a opcao -P (pre-include).
+    ; "nasm -P include/liga_debug.inc first.asm" faz o NASM ler este arquivo
+    ; ANTES do first.asm, como se ele estivesse escrito no comeco do programa.
+    %define DEBUG                 ; liga o bloco %ifdef DEBUG do first.asm
+
+$ nasm -f elf32 -I include/ -P include/liga_debug.inc first.asm -o tmp/P.o
+[codigo de saida: 0]
+
+$ ld -m elf_i386 tmp/P.o -o tmp/P
+[codigo de saida: 0]
+
+$ printf '5\n3\n' | ./tmp/P
+Enter a number: Enter another number: DEBUG: soma = 8
+You entered 5 and 3, the sum of these is 8
+[codigo de saida: 0]
+

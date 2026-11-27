@@ -1,0 +1,16 @@
+$ nasm -f elf32 -y
+       elf32:     dwarf     ELF32 (i386) dwarf (newer) [default]
+                  stabs     ELF32 (i386) stabs (older)
+       elf64:     dwarf     ELF64 (x86-64) dwarf (newer) [default]
+                  stabs     ELF64 (x86-64) stabs (older)
+       elfx32:    dwarf     ELFx32 (x86-64) dwarf (newer) [default]
+                  stabs     ELFx32 (x86-64) stabs (older)
+       obj:       borland   Borland Debug Records [default]
+       win32:     cv8       Codeview 8+ [default]
+       win64:     cv8       Codeview 8+ [default]
+       ieee:      ladsoft   LADsoft Debug Records [default]
+       macho32:   dwarf     Mach-O i386 dwarf for Darwin/MacOS [default]
+       macho64:   dwarf     Mach-O x86-64 dwarf for Darwin/MacOS [default]
+       dbg:       debug     Trace of all info passed to debug stage [default]
+[codigo de saida: 0]
+

@@ -1,0 +1,25 @@
+$ nasm -f dbg -I include/ first.asm -o tmp/first.dbg
+[codigo de saida: 0]
+
+$ head -n 15 tmp/first.dbg
+NASM Output format debug dump
+input file  = first.asm
+output file = tmp/first.dbg
+*** pass reset: pass = 1 (first)
+section_name on init: returning 2
+section_names .data () pass 1 (first) : returning 4
+deflabel .data := 00000005:0000000000000000 local (0)(null)
+section_names .bss () pass 1 (first) : returning 6
+deflabel nova_linha.bss := 00000007:0000000000000000 local (0)(null)
+section_names .text () pass 1 (first) : returning 8
+deflabel char_lido.text := 00000009:0000000000000000 local (0)(null)
+*** pass reset: pass = 2 (optimize)
+section_name on init: returning 2
+herelabel sinal_menos type 0 (seg 00000004) -> 00000004
+herelabel nova_linha type 0 (seg 00000004) -> 00000004
+[codigo de saida: 0]
+
+$ grep -c '' tmp/first.dbg
+992
+[codigo de saida: 0]
+

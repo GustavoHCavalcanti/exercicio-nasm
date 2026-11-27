@@ -1,0 +1,23 @@
+$ nasm -f elf64 -I include/ first.asm -o tmp/elf64.o
+include/meu_io.inc:47: error: instruction not supported in 64-bit mode
+include/meu_io.inc:57: error: instruction not supported in 64-bit mode
+include/meu_io.inc:64: error: instruction not supported in 64-bit mode
+include/meu_io.inc:66: error: instruction not supported in 64-bit mode
+include/meu_io.inc:76: error: instruction not supported in 64-bit mode
+include/meu_io.inc:80: error: instruction not supported in 64-bit mode
+include/meu_io.inc:82: error: instruction not supported in 64-bit mode
+include/meu_io.inc:97: error: instruction not supported in 64-bit mode
+include/meu_io.inc:106: error: instruction not supported in 64-bit mode
+include/meu_io.inc:107: error: instruction not supported in 64-bit mode
+include/meu_io.inc:108: error: instruction not supported in 64-bit mode
+include/meu_io.inc:109: error: instruction not supported in 64-bit mode
+include/meu_io.inc:110: error: instruction not supported in 64-bit mode
+include/meu_io.inc:144: error: instruction not supported in 64-bit mode
+include/meu_io.inc:145: error: instruction not supported in 64-bit mode
+include/meu_io.inc:146: error: instruction not supported in 64-bit mode
+include/meu_io.inc:147: error: instruction not supported in 64-bit mode
+include/meu_io.inc:148: error: instruction not supported in 64-bit mode
+first.asm:60: error: instruction not supported in 64-bit mode
+first.asm:99: error: instruction not supported in 64-bit mode
+[codigo de saida: 1]
+

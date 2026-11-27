@@ -1,0 +1,9 @@
+$ nasm -M -I include/ first.asm
+first : first.asm include/meu_io.inc
+
+[codigo de saida: 0]
+
+$ ls first.o 2>/dev/null || echo 'nenhum first.o foi gerado'
+nenhum first.o foi gerado
+[codigo de saida: 0]
+

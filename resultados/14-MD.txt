@@ -1,0 +1,19 @@
+$ nasm -f elf32 -I include/ first.asm -o tmp/md.o -MD tmp/md.dep
+[codigo de saida: 0]
+
+$ cat tmp/md.dep
+tmp/md.o : first.asm
+
+[codigo de saida: 0]
+
+$ ls -l tmp/md.o
+-rw-rw-rw- 1 root root 1888 Nov 27 22:13 tmp/md.o
+[codigo de saida: 0]
+
+$ ld -m elf_i386 tmp/md.o -o tmp/md
+[codigo de saida: 0]
+
+$ printf '5\n3\n' | ./tmp/md
+Enter a number: Enter another number: You entered 5 and 3, the sum of these is 8
+[codigo de saida: 0]
+

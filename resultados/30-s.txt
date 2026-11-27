@@ -1,0 +1,8 @@
+$ nasm -f elf32 -I include/ -dAVISO first.asm -o tmp/s.o 2>/dev/null; echo '(nada apareceu: a mensagem foi para stderr, que foi descartado)'
+(nada apareceu: a mensagem foi para stderr, que foi descartado)
+[codigo de saida: 0]
+
+$ nasm -f elf32 -I include/ -dAVISO -s first.asm -o tmp/s.o 2>/dev/null
+first.asm:31: warning: first.asm montado com AVISO definido [-w+user]
+[codigo de saida: 0]
+

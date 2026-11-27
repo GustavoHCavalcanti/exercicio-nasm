@@ -1,0 +1,10 @@
+$ nasm -f elf32 -I include/ -dAVISO -Werror first.asm -o tmp/keep.o; ls tmp/keep.o
+first.asm:31: error: first.asm montado com AVISO definido [-w+error=user]
+ls: cannot access 'tmp/keep.o': No such file or directory
+[codigo de saida: 2]
+
+$ nasm -f elf32 -I include/ -dAVISO -Werror --keep-all first.asm -o tmp/keep.o; ls -l tmp/keep.o
+first.asm:31: error: first.asm montado com AVISO definido [-w+error=user]
+-rw-rw-rw- 1 root root 0 Nov 27 22:13 tmp/keep.o
+[codigo de saida: 0]
+

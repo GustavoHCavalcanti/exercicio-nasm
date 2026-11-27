@@ -1,0 +1,16 @@
+$ nasm -f elf32 -I include/ first.asm -o tmp/normal.o && nm tmp/normal.o | grep ' T '
+000000f2 T _start
+[codigo de saida: 0]
+
+$ nasm -f elf32 -I include/ --prefix meu first.asm -o tmp/prefix.o && nm tmp/prefix.o | grep ' T '
+000000f2 T meu_start
+[codigo de saida: 0]
+
+$ ld -m elf_i386 tmp/prefix.o -o tmp/prefix
+ld: warning: cannot find entry symbol _start; defaulting to 08049000
+[codigo de saida: 0]
+
+$ ld -m elf_i386 -e meu_start tmp/prefix.o -o tmp/prefix && printf '5\n3\n' | ./tmp/prefix
+Enter a number: Enter another number: You entered 5 and 3, the sum of these is 8
+[codigo de saida: 0]
+

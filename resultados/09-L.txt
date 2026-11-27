@@ -1,0 +1,19 @@
+$ nasm -f elf32 -I include/ first.asm -o tmp/L.o -l tmp/sem_L.lst
+[codigo de saida: 0]
+
+$ nasm -f elf32 -I include/ first.asm -o tmp/L.o -l tmp/com_Lm.lst -Lm
+[codigo de saida: 0]
+
+$ grep -c '' tmp/sem_L.lst tmp/com_Lm.lst
+tmp/sem_L.lst:280
+tmp/com_Lm.lst:285
+[codigo de saida: 0]
+
+$ grep -n -A 4 'sair eax' tmp/com_Lm.lst
+234:    55                                      sair eax                  ; encerra usando o valor devolvido em EAX
+235-    55                                   ;;; [macro] sair {eax}
+236-    24 000000F7 89C3                <1>  mov ebx, %1
+237-    25 000000F9 B801000000          <1>  mov eax, SYS_EXIT
+238-    26 000000FE CD80                <1>  int 0x80
+[codigo de saida: 0]
+

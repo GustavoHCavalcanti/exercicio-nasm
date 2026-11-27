@@ -1,0 +1,8 @@
+$ nasm -M -MF tmp/first.dep -I include/ first.asm
+[codigo de saida: 0]
+
+$ cat tmp/first.dep
+first : first.asm include/meu_io.inc
+
+[codigo de saida: 0]
+

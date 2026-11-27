@@ -1,0 +1,11 @@
+$ nasm -f elf32 -I include/ --before '%define DEBUG' first.asm -o tmp/before.o
+[codigo de saida: 0]
+
+$ ld -m elf_i386 tmp/before.o -o tmp/before
+[codigo de saida: 0]
+
+$ printf '5\n3\n' | ./tmp/before
+Enter a number: Enter another number: DEBUG: soma = 8
+You entered 5 and 3, the sum of these is 8
+[codigo de saida: 0]
+

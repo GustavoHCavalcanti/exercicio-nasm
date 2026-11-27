@@ -1,0 +1,12 @@
+$ nasm -f elf32 -I include/ first.asm -o tmp/meu_nome_qualquer.o
+[codigo de saida: 0]
+
+$ ls tmp/*.o
+tmp/elf32.o
+tmp/meu_nome_qualquer.o
+[codigo de saida: 0]
+
+$ nasm -f elf32 -I include/ first.asm; ls first.o && rm first.o
+first.o
+[codigo de saida: 0]
+

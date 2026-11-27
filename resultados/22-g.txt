@@ -1,0 +1,37 @@
+$ nasm -f elf32 -I include/ first.asm -o tmp/semg.o
+[codigo de saida: 0]
+
+$ nasm -f elf32 -I include/ -g first.asm -o tmp/comg.o
+[codigo de saida: 0]
+
+$ ls -l tmp/semg.o tmp/comg.o | awk '{print $5, $9}'
+2976 tmp/comg.o
+1888 tmp/semg.o
+[codigo de saida: 0]
+
+$ readelf -S -W tmp/comg.o | grep -o '\.debug_[a-z]*'
+.debug_aranges
+.debug_aranges
+.debug_pubnames
+.debug_info
+.debug_info
+.debug_abbrev
+.debug_line
+.debug_line
+.debug_frame
+.debug_loc
+[codigo de saida: 0]
+
+$ ld -m elf_i386 tmp/comg.o -o tmp/comg && objdump -d -l tmp/comg | grep -m 3 'first.asm:'
+/trabalho//first.asm:54
+/trabalho//first.asm:24
+/trabalho//first.asm:25
+[codigo de saida: 0]
+
+$ ld -m elf_i386 tmp/comg.o -o tmp/comg
+[codigo de saida: 0]
+
+$ printf '5\n3\n' | ./tmp/comg
+Enter a number: Enter another number: You entered 5 and 3, the sum of these is 8
+[codigo de saida: 0]
+

@@ -1,0 +1,28 @@
+$ nasm -h | head -n 25
+Usage: nasm [-@ response_file] [options...] [--] filename
+       nasm -v (or --v)
+
+Options (values in brackets indicate defaults):
+
+    -h            show this text and exit (also --help)
+    -v (or --v)   print the NASM version number and exit
+    -@ file       response file; one command line option per line
+
+    -o outfile    write output to outfile
+    --keep-all    output files will not be removed even if an error happens
+
+    -Xformat      specify error reporting format (gnu or vc)
+    -s            redirect error messages to stdout
+    -Zfile        redirect error messages to file
+
+    -M            generate Makefile dependencies on stdout
+    -MG           d:o, missing files assumed generated
+    -MF file      set Makefile dependency file
+    -MD file      assemble and generate dependencies
+    -MT file      dependency target name
+    -MQ file      dependency target name (quoted)
+    -MP           emit phony targets
+
+    -f format     select output file format
+[codigo de saida: 0]
+

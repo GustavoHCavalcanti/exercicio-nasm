@@ -1,0 +1,22 @@
+$ nasm -f bin -I include/ first.asm -o tmp/first.bin
+[codigo de saida: 0]
+
+$ od -A x -t x1z tmp/elf32.o | head -n 1
+000000 7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00  >.ELF............<
+[codigo de saida: 0]
+
+$ ls -l tmp/first.bin
+-rw-rw-rw- 1 root root 504 Nov 27 22:13 tmp/first.bin
+[codigo de saida: 0]
+
+$ od -A x -t x1z tmp/first.bin | head -n 4
+000000 60 66 89 c6 66 ba 00 00 00 00 67 80 3c 16 00 74  >`f..f.....g.<..t<
+000010 04 66 42 eb f5 66 b8 04 00 00 00 66 bb 01 00 00  >.fB..f.....f....<
+000020 00 66 89 f1 66 89 d2 cd 80 61 c3 60 66 b8 04 00  >.f..f....a.`f...<
+000030 00 00 66 bb 01 00 00 00 66 b9 a5 01 00 00 66 ba  >..f.....f.....f.<
+[codigo de saida: 0]
+
+$ chmod +x tmp/first.bin; ./tmp/first.bin
+testar.sh: line 17: ./tmp/first.bin: cannot execute binary file: Exec format error
+[codigo de saida: 126]
+

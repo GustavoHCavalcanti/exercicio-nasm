@@ -1,0 +1,9 @@
+$ nasm -M -MP -I include/ first.asm
+first : first.asm include/meu_io.inc
+
+first.asm :
+
+include/meu_io.inc :
+
+[codigo de saida: 0]
+

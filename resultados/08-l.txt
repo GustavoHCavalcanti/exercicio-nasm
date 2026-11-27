@@ -1,0 +1,19 @@
+$ nasm -f elf32 -I include/ first.asm -o tmp/l.o -l tmp/first.lst
+[codigo de saida: 0]
+
+$ grep -n -A 12 '^ *[0-9]* *_start:' tmp/first.lst
+228:    53                                  _start:
+229-    54 000000F2 E809000000                  call asm_main             ; executa o programa do Carter
+230-    55                                      sair eax                  ; encerra usando o valor devolvido em EAX
+231-    24 000000F7 89C3                <1>  mov ebx, %1
+232-    25 000000F9 B801000000          <1>  mov eax, SYS_EXIT
+233-    26 000000FE CD80                <1>  int 0x80
+234-    56                                  
+235-    57                                  ; A partir daqui o codigo e o mesmo do exemplo da aula.
+236-    58                                  asm_main:
+237-    59 00000100 C8000000                    enter 0,0                 ; prepara a pilha da funcao
+238-    60 00000104 60                          pusha                     ; salva todos os registradores
+239-    61                                  
+240-    62 00000105 B8[02000000]                mov  eax, prompt1         ; EAX = endereco da 1a mensagem
+[codigo de saida: 0]
+

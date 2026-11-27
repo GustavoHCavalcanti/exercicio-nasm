@@ -1,0 +1,5 @@
+$ nasm -M -MT programa_final -I include/ first.asm
+programa_final : first.asm include/meu_io.inc
+
+[codigo de saida: 0]
+
