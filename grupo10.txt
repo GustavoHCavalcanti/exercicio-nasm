@@ -1,0 +1,16 @@
+Esse é o trabalho do grupo 10, fazendo a tarefa complexa 1 - Teste de opções de linha de comando do NASM
+
+Gustavo Henrique
+- Idealizou o trabalho e criou a base do código: adaptou o first.asm do Paul Carter para rodar sem a biblioteca C.
+- Escreveu as rotinas de entrada e saída em include/meu_io.inc (print_string, print_int, read_int, print_nl), usando só chamadas de sistema.
+- Fez a conversão do programa de 32 para 64 bits (registradores, syscall, tabela de chamadas de sistema).
+
+Victor Amorim
+- Montou e aperfeiçoou a lista de opções da linha de comando do NASM a serem testadas.
+- Escreveu o script testar.sh, que executa cada opção e grava as saídas na pasta resultados/.
+- Preparou os casos de teste do pré-processador (blocos %ifdef DEBUG e %ifdef AVISO, macros %define e %macro).
+
+Pedro Henrique
+- Expandiu o código com o script build.sh e o arquivo include/liga_debug.inc.
+- Revisou os resultados dos 35 testes, conferindo se cada saída correspondia ao comportamento esperado da opção.
+- Escreveu e revisou o RELATORIO.md, explicando cada opção com base nas saídas obtidas.
