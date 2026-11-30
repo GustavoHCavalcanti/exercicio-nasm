@@ -1,7 +1,7 @@
-$ nasm -f elf32 -I include/ -dDEBUG -uDEBUG first.asm -o tmp/semdebug.o
+$ nasm -f elf64 -I include/ -dDEBUG -uDEBUG first.asm -o tmp/semdebug.o
 [codigo de saida: 0]
 
-$ ld -m elf_i386 tmp/semdebug.o -o tmp/semdebug
+$ ld tmp/semdebug.o -o tmp/semdebug
 [codigo de saida: 0]
 
 $ printf '5\n3\n' | ./tmp/semdebug

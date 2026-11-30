@@ -1,7 +1,7 @@
-$ nasm -f elf32 -I include/ -dDEBUG first.asm -o tmp/debug.o
+$ nasm -f elf64 -I include/ -dDEBUG first.asm -o tmp/debug.o
 [codigo de saida: 0]
 
-$ ld -m elf_i386 tmp/debug.o -o tmp/debug
+$ ld tmp/debug.o -o tmp/debug
 [codigo de saida: 0]
 
 $ printf '5\n3\n' | ./tmp/debug
@@ -9,7 +9,7 @@ Enter a number: Enter another number: DEBUG: soma = 8
 You entered 5 and 3, the sum of these is 8
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ -DDEBUG first.asm -o tmp/debug2.o && cmp tmp/debug.o tmp/debug2.o && echo 'iguais: -d e -D fazem o mesmo'
+$ nasm -f elf64 -I include/ -DDEBUG first.asm -o tmp/debug2.o && cmp tmp/debug.o tmp/debug2.o && echo 'iguais: -d e -D fazem o mesmo'
 iguais: -d e -D fazem o mesmo
 [codigo de saida: 0]
 

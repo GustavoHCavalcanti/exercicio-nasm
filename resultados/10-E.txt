@@ -2,13 +2,13 @@ $ nasm -E -I include/ first.asm -o tmp/first.i
 [codigo de saida: 0]
 
 $ grep -n -A 6 '^_start:' tmp/first.i
-161:_start:
-162- call asm_main
-163-%line 24+1 first.asm
-164- mov ebx, eax
-165- mov eax, 1
-166- int 0x80
-167-%line 56+1 first.asm
+200:_start:
+201- call asm_main
+202-%line 28+1 first.asm
+203- mov rdi, rax
+204- mov rax, 60
+205- syscall
+206-%line 60+1 first.asm
 [codigo de saida: 0]
 
 $ grep -c 'DEBUG' tmp/first.i
@@ -16,7 +16,7 @@ $ grep -c 'DEBUG' tmp/first.i
 [codigo de saida: 1]
 
 $ nasm -E -dDEBUG -I include/ first.asm | grep -n 'dbgmsg'
-151:dbgmsg db "DEBUG: soma = ", 0
-192: mov eax, dbgmsg
+190:dbgmsg db "DEBUG: soma = ", 0
+232: mov rax, dbgmsg
 [codigo de saida: 0]
 

@@ -1,0 +1,21 @@
+$ nasm -f elf32 -I include/ first.asm -o tmp/elf32.o
+include/meu_io.inc:69: error: impossible combination of address sizes
+include/meu_io.inc:69: error: invalid 32-bit effective address
+include/meu_io.inc:132: error: impossible combination of address sizes
+include/meu_io.inc:132: error: invalid 32-bit effective address
+[codigo de saida: 1]
+
+$ cat tmp/so_64bits.asm
+mov rax, 1
+push rbx
+[codigo de saida: 0]
+
+$ nasm -f elf32 tmp/so_64bits.asm -o tmp/so_64bits.o
+tmp/so_64bits.asm:1: error: instruction not supported in 32-bit mode
+tmp/so_64bits.asm:2: error: instruction not supported in 32-bit mode
+[codigo de saida: 1]
+
+$ nasm -f elf64 tmp/so_64bits.asm -o tmp/so_64bits.o && echo 'em elf64 monta sem erro'
+em elf64 monta sem erro
+[codigo de saida: 0]
+

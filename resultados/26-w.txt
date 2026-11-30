@@ -1,14 +1,14 @@
-$ nasm -f elf32 -I include/ -dAVISO first.asm -o tmp/w.o
-first.asm:31: warning: first.asm montado com AVISO definido [-w+user]
+$ nasm -f elf64 -I include/ -dAVISO first.asm -o tmp/w.o
+first.asm:35: warning: first.asm montado com AVISO definido [-w+user]
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ -dAVISO -w-user first.asm -o tmp/w.o
+$ nasm -f elf64 -I include/ -dAVISO -w-user first.asm -o tmp/w.o
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ -dAVISO -w+user first.asm -o tmp/w.o
-first.asm:31: warning: first.asm montado com AVISO definido [-w+user]
+$ nasm -f elf64 -I include/ -dAVISO -w+user first.asm -o tmp/w.o
+first.asm:35: warning: first.asm montado com AVISO definido [-w+user]
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ -w+all first.asm -o tmp/w.o
+$ nasm -f elf64 -I include/ -w+all first.asm -o tmp/w.o
 [codigo de saida: 0]
 

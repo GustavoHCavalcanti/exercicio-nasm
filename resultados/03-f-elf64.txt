@@ -1,0 +1,16 @@
+$ nasm -f elf64 -I include/ first.asm -o tmp/elf64.o
+[codigo de saida: 0]
+
+$ readelf -h tmp/elf64.o | grep -E 'Class|Type|Machine'
+  Class:                             ELF64
+  Type:                              REL (Relocatable file)
+  Machine:                           Advanced Micro Devices X86-64
+[codigo de saida: 0]
+
+$ ld tmp/elf64.o -o tmp/elf64
+[codigo de saida: 0]
+
+$ printf '5\n3\n' | ./tmp/elf64
+Enter a number: Enter another number: You entered 5 and 3, the sum of these is 8
+[codigo de saida: 0]
+

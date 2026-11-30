@@ -1,22 +1,22 @@
 $ nm tmp/normal.o | grep ' t ' | head -n 6
-00000100 t asm_main
-0000003c t print_int
-00000061 t print_int.positivo
-00000066 t print_int.proximo_digito
-00000023 t print_nl
-00000000 t print_string
+0000000000000163 t asm_main
+000000000000005e t print_int
+0000000000000098 t print_int.positivo
+000000000000009d t print_int.proximo_digito
+0000000000000034 t print_nl
+0000000000000000 t print_string
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ --lprefix L_ first.asm -o tmp/lprefix.o && nm tmp/lprefix.o | grep ' t ' | head -n 6
-00000100 t L_asm_main
-0000003c t L_print_int
-00000061 t L_print_int.positivo
-00000066 t L_print_int.proximo_digito
-00000023 t L_print_nl
-00000000 t L_print_string
+$ nasm -f elf64 -I include/ --lprefix L_ first.asm -o tmp/lprefix.o && nm tmp/lprefix.o | grep ' t ' | head -n 6
+0000000000000163 t L_asm_main
+000000000000005e t L_print_int
+0000000000000098 t L_print_int.positivo
+000000000000009d t L_print_int.proximo_digito
+0000000000000034 t L_print_nl
+0000000000000000 t L_print_string
 [codigo de saida: 0]
 
-$ ld -m elf_i386 tmp/lprefix.o -o tmp/lprefix
+$ ld tmp/lprefix.o -o tmp/lprefix
 [codigo de saida: 0]
 
 $ printf '5\n3\n' | ./tmp/lprefix

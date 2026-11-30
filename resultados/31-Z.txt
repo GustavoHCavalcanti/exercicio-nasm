@@ -1,7 +1,7 @@
-$ nasm -f elf32 -I include/ -dAVISO -Z tmp/erros.txt first.asm -o tmp/Z.o
+$ nasm -f elf64 -I include/ -dAVISO -Z tmp/erros.txt first.asm -o tmp/Z.o
 [codigo de saida: 0]
 
 $ cat tmp/erros.txt
-first.asm:31: warning: first.asm montado com AVISO definido [-w+user]
+first.asm:35: warning: first.asm montado com AVISO definido [-w+user]
 [codigo de saida: 0]
 

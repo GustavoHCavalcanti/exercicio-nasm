@@ -17,8 +17,8 @@ case "$1" in
   *)     EXTRA="" ;;
 esac
 
-nasm -f elf32 -I include/ $EXTRA first.asm -o first.o   # monta
-ld -m elf_i386 first.o -o first                        # liga
+nasm -f elf64 -I include/ $EXTRA first.asm -o first.o   # monta
+ld first.o -o first                        # liga
 echo "gerado: ./first"
 
 if [ "$1" = "run" ]; then

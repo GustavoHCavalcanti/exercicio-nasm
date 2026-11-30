@@ -1,31 +1,31 @@
-$ nasm -f elf32 -I include/ -O0 first.asm -o tmp/O0.o
+$ nasm -f elf64 -I include/ -O0 first.asm -o tmp/O0.o
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ -Ox first.asm -o tmp/Ox.o
+$ nasm -f elf64 -I include/ -Ox first.asm -o tmp/Ox.o
 [codigo de saida: 0]
 
 $ size tmp/O0.o tmp/Ox.o
    text	   data	    bss	    dec	    hex	filename
-    405	     84	     21	    510	    1fe	tmp/O0.o
-    384	     84	     21	    489	    1e9	tmp/Ox.o
+    651	     84	     37	    772	    304	tmp/O0.o
+    527	     84	     37	    648	    288	tmp/Ox.o
 [codigo de saida: 0]
 
-$ objdump -d -M intel tmp/O0.o | grep -E 'imul|print_string.escreve>$' | head -n 2
-   c:	74 06                	je     14 <print_string.escreve>
-  de:	69 f6 0a 00 00 00    	imul   esi,esi,0xa
+$ objdump -d -M intel --insn-width=10 tmp/O0.o | grep -E 'imul|ax,0x3c' | head -n 2
+ 18f:	48 69 db 0a 00 00 00          	imul   rbx,rbx,0xa
+ 1ce:	48 b8 3c 00 00 00 00 00 00 00 	movabs rax,0x3c
 [codigo de saida: 0]
 
-$ objdump -d -M intel tmp/Ox.o | grep -E 'imul|print_string.escreve>$' | head -n 2
-   c:	74 03                	je     11 <print_string.escreve>
-  d5:	6b f6 0a             	imul   esi,esi,0xa
+$ objdump -d -M intel --insn-width=10 tmp/Ox.o | grep -E 'imul|ax,0x3c' | head -n 2
+ 12d:	48 6b db 0a                   	imul   rbx,rbx,0xa
+ 15c:	b8 3c 00 00 00                	mov    eax,0x3c
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ -Ov first.asm -o tmp/Ov.o
+$ nasm -f elf64 -I include/ -Ov first.asm -o tmp/Ov.o
 first.asm: info: assembly required 1+1+2 passes
 
 [codigo de saida: 0]
 
-$ ld -m elf_i386 tmp/O0.o -o tmp/O0
+$ ld tmp/O0.o -o tmp/O0
 [codigo de saida: 0]
 
 $ printf '5\n3\n' | ./tmp/O0

@@ -1,16 +1,16 @@
-$ nasm -f elf32 -I include/ -dAVISO -Werror first.asm -o tmp/werror.o
-first.asm:31: error: first.asm montado com AVISO definido [-w+error=user]
+$ nasm -f elf64 -I include/ -dAVISO -Werror first.asm -o tmp/werror.o
+first.asm:35: error: first.asm montado com AVISO definido [-w+error=user]
 [codigo de saida: 1]
 
 $ ls tmp/werror.o
 ls: cannot access 'tmp/werror.o': No such file or directory
 [codigo de saida: 2]
 
-$ nasm -f elf32 -I include/ -dAVISO -w+error=user first.asm -o tmp/werror.o
-first.asm:31: error: first.asm montado com AVISO definido [-w+error=user]
+$ nasm -f elf64 -I include/ -dAVISO -w+error=user first.asm -o tmp/werror.o
+first.asm:35: error: first.asm montado com AVISO definido [-w+error=user]
 [codigo de saida: 1]
 
-$ nasm -f elf32 -I include/ -Werror first.asm -o tmp/werror.o && echo 'sem avisos: montou normalmente'
+$ nasm -f elf64 -I include/ -Werror first.asm -o tmp/werror.o && echo 'sem avisos: montou normalmente'
 sem avisos: montou normalmente
 [codigo de saida: 0]
 

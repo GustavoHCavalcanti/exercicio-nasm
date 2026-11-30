@@ -1,15 +1,15 @@
-$ nasm -f elf32 first.asm -o tmp/semI.o
-first.asm:16: error: unable to open include file `meu_io.inc': No such file or directory
+$ nasm -f elf64 first.asm -o tmp/semI.o
+first.asm:20: error: unable to open include file `meu_io.inc': No such file or directory
 [codigo de saida: 1]
 
-$ nasm -f elf32 -I include/ first.asm -o tmp/comI.o
+$ nasm -f elf64 -I include/ first.asm -o tmp/comI.o
 [codigo de saida: 0]
 
-$ nasm -f elf32 -i include/ first.asm -o tmp/comi.o && echo 'ok com -i (minusculo) tambem'
+$ nasm -f elf64 -i include/ first.asm -o tmp/comi.o && echo 'ok com -i (minusculo) tambem'
 ok com -i (minusculo) tambem
 [codigo de saida: 0]
 
-$ ld -m elf_i386 tmp/comI.o -o tmp/comI
+$ ld tmp/comI.o -o tmp/comI
 [codigo de saida: 0]
 
 $ printf '5\n3\n' | ./tmp/comI

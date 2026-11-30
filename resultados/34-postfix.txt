@@ -1,12 +1,12 @@
-$ nasm -f elf32 -I include/ --postfix _v2 first.asm -o tmp/postfix.o && nm tmp/postfix.o | grep ' T '
-000000f2 T _start_v2
+$ nasm -f elf64 -I include/ --postfix _v2 first.asm -o tmp/postfix.o && nm tmp/postfix.o | grep ' T '
+0000000000000154 T _start_v2
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ --suffix _v2 first.asm -o tmp/suffix.o
+$ nasm -f elf64 -I include/ --suffix _v2 first.asm -o tmp/suffix.o
 nasm: error: unrecognized option `--suffix'
 [codigo de saida: 1]
 
-$ ld -m elf_i386 -e _start_v2 tmp/postfix.o -o tmp/postfix && printf '5\n3\n' | ./tmp/postfix
+$ ld -e _start_v2 tmp/postfix.o -o tmp/postfix && printf '5\n3\n' | ./tmp/postfix
 Enter a number: Enter another number: You entered 5 and 3, the sum of these is 8
 [codigo de saida: 0]
 

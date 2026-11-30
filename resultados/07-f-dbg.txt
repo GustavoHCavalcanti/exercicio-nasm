@@ -1,4 +1,11 @@
 $ nasm -f dbg -I include/ first.asm -o tmp/first.dbg
+include/meu_io.inc:69: error: impossible combination of address sizes
+include/meu_io.inc:69: error: invalid 16-bit effective address
+include/meu_io.inc:132: error: impossible combination of address sizes
+include/meu_io.inc:132: error: invalid 16-bit effective address
+[codigo de saida: 1]
+
+$ nasm -f dbg --before 'BITS 64' -I include/ first.asm -o tmp/first.dbg
 [codigo de saida: 0]
 
 $ head -n 15 tmp/first.dbg
@@ -20,6 +27,6 @@ herelabel nova_linha type 0 (seg 00000004) -> 00000004
 [codigo de saida: 0]
 
 $ grep -c '' tmp/first.dbg
-992
+1049
 [codigo de saida: 0]
 

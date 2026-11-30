@@ -1,4 +1,4 @@
-$ nasm -f elf32 -y
+$ nasm -f elf64 -y
        elf32:     dwarf     ELF32 (i386) dwarf (newer) [default]
                   stabs     ELF32 (i386) stabs (older)
        elf64:     dwarf     ELF64 (x86-64) dwarf (newer) [default]

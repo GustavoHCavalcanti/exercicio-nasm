@@ -1,4 +1,4 @@
-$ nasm -f elf32 -I include/ -g -F stabs first.asm -o tmp/stabs.o
+$ nasm -f elf64 -I include/ -g -F stabs first.asm -o tmp/stabs.o
 [codigo de saida: 0]
 
 $ readelf -S -W tmp/stabs.o | grep -o '\.stab[a-z]*'
@@ -7,7 +7,7 @@ $ readelf -S -W tmp/stabs.o | grep -o '\.stab[a-z]*'
 .stab
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ -g -F dwarf first.asm -o tmp/dwarf.o
+$ nasm -f elf64 -I include/ -g -F dwarf first.asm -o tmp/dwarf.o
 [codigo de saida: 0]
 
 $ readelf -S -W tmp/dwarf.o | grep -o '\.debug_[a-z]*'
@@ -23,12 +23,12 @@ $ readelf -S -W tmp/dwarf.o | grep -o '\.debug_[a-z]*'
 .debug_loc
 [codigo de saida: 0]
 
-$ nasm -f elf32 -I include/ -g -F cv8 first.asm -o tmp/cv8.o
-nasm: fatal: unrecognized debug format `cv8' for output format `elf32'
+$ nasm -f elf64 -I include/ -g -F cv8 first.asm -o tmp/cv8.o
+nasm: fatal: unrecognized debug format `cv8' for output format `elf64'
 Type nasm -h for help.
 [codigo de saida: 1]
 
-$ ld -m elf_i386 tmp/stabs.o -o tmp/stabs
+$ ld tmp/stabs.o -o tmp/stabs
 [codigo de saida: 0]
 
 $ printf '5\n3\n' | ./tmp/stabs

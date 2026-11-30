@@ -1,13 +1,13 @@
-$ nasm -a -f elf32 -I include/ first.asm -o tmp/a.o
-first.asm:24: error: `%1': not in a macro call
-first.asm:34: error: parser: instruction expected
-first.asm:44: error: label `segment' inconsistently redefined
-first.asm:34: info: label `segment' originally defined here
-first.asm:44: error: parser: instruction expected
+$ nasm -a -f elf64 -I include/ first.asm -o tmp/a.o
+first.asm:28: error: `%1': not in a macro call
+first.asm:38: error: parser: instruction expected
 first.asm:48: error: label `segment' inconsistently redefined
-first.asm:44: info: label `segment' originally defined here
+first.asm:38: info: label `segment' originally defined here
 first.asm:48: error: parser: instruction expected
-first.asm:49: error: parser: instruction expected
-first.asm:55: error: parser: instruction expected
+first.asm:52: error: label `segment' inconsistently redefined
+first.asm:48: info: label `segment' originally defined here
+first.asm:52: error: parser: instruction expected
+first.asm:53: error: parser: instruction expected
+first.asm:59: error: parser: instruction expected
 [codigo de saida: 1]
 

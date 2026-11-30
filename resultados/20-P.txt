@@ -3,10 +3,10 @@
     ; ANTES do first.asm, como se ele estivesse escrito no comeco do programa.
     %define DEBUG                 ; liga o bloco %ifdef DEBUG do first.asm
 
-$ nasm -f elf32 -I include/ -P include/liga_debug.inc first.asm -o tmp/P.o
+$ nasm -f elf64 -I include/ -P include/liga_debug.inc first.asm -o tmp/P.o
 [codigo de saida: 0]
 
-$ ld -m elf_i386 tmp/P.o -o tmp/P
+$ ld tmp/P.o -o tmp/P
 [codigo de saida: 0]
 
 $ printf '5\n3\n' | ./tmp/P

@@ -1,5 +1,5 @@
 $ cat tmp/opcoes.rsp
--f elf32
+-f elf64
 -I include/
 -dDEBUG
 -o tmp/rsp.o
@@ -8,7 +8,7 @@ $ cat tmp/opcoes.rsp
 $ nasm -@ tmp/opcoes.rsp first.asm
 [codigo de saida: 0]
 
-$ ld -m elf_i386 tmp/rsp.o -o tmp/rsp
+$ ld tmp/rsp.o -o tmp/rsp
 [codigo de saida: 0]
 
 $ printf '5\n3\n' | ./tmp/rsp
